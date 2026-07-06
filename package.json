@@ -1,0 +1,23 @@
+{
+  "name": "bronymeets.co.uk",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "scripts": {
+    "build": "node ./build.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/querkmachine/bronymeets.co.uk.git"
+  },
+  "keywords": [],
+  "author": "beeps <hi@beeps.website>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/querkmachine/bronymeets.co.uk/issues"
+  },
+  "homepage": "https://github.com/querkmachine/bronymeets.co.uk#readme",
+  "devDependencies": {
+    "@11ty/nunjucks": "^4.0.0-alpha.1"
+  }
+}

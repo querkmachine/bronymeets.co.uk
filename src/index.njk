@@ -1,0 +1,65 @@
+{%- macro _card(data) -%}
+<div>
+  <dt>
+    <a href="{{ data.href }}">
+      {%- if data.logoPath %}
+        <img alt="" src="images/{{ data.logoPath }}" /><br />
+      {%- endif %}
+      <span>{{ data.name }}</span>
+    </a>
+  </dt>
+  {%- if data.location %}<dd>{{ data.location }}</dd>{% endif %}
+  {%- if data.frequency %}<dd>{{ data.frequency }}</dd>{% endif %}
+  {%- if data.nextDate %}<dd>{{ data.nextDate }}</dd>{% endif %}
+</div>
+{%- endmacro -%}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>UK brony meets and conventions</title>
+  </head>
+  <body>
+    <header>
+      <div class="wrapper">
+        <h1>UK brony meets &amp; conventions</h1>
+        <p>The UK <i>My Little Pony</i> fandom, sixteen years strong.</p>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrapper">
+        <h2>Meets</h2>
+        <dl>
+          {%- for item in meets | sort(false, false, 'name') %}
+            {{ _card(item) }}
+          {%- endfor %}
+        </dl>
+
+        <h2>Conventions</h2>
+        <dl>
+          {%- for item in conventions | sort(false, false, 'name') %}
+            {{ _card(item) }}
+          {%- endfor %}
+        </dl>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrapper">
+        <small
+          >Last updated 5th July 2026. bronymeets.co.uk is a project by
+          <a href="//beeps.website">beeps</a> and kept updated on a best effort
+          basis. If anything on this site is missing or out of date,
+          <a href="//beeps.website/contact/">contact beeps</a> to let it know.
+          Meets <em>must</em> have a publicly accessible link; there&rsquo;s no
+          point adding it if no one can find information about it!</small
+        >
+      </div>
+    </footer>
+  </body>
+</html>
