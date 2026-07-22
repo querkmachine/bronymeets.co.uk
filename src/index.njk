@@ -1,16 +1,15 @@
 {%- macro _card(data) -%}
 <div>
   <dt>
-    <a href="{{ data.href }}">
-      {%- if data.logoPath %}
-        <img alt="" src="images/{{ data.logoPath }}" /><br />
-      {%- endif %}
-      <span>{{ data.name }}</span>
-    </a>
+    {%- if data.logoPath %}
+      <img alt="" src="images/{{ data.logoPath }}" /><br />
+    {%- endif %}
+    <h3>{{ data.name }}</h3>
   </dt>
   {%- if data.location %}<dd>{{ data.location }}</dd>{% endif %}
   {%- if data.frequency %}<dd>{{ data.frequency }}</dd>{% endif %}
   {%- if data.nextDate %}<dd>{{ data.nextDate }}</dd>{% endif %}
+  <dd><a href="{{ data.href }}">{{ linkLabel(data.href) }}</a></dd>
 </div>
 {%- endmacro -%}
 
@@ -52,8 +51,8 @@
     <footer>
       <div class="wrapper">
         <small
-          >Last updated 5th July 2026. bronymeets.co.uk is a project by
-          <a href="//beeps.website">beeps</a> and kept updated on a best effort
+          >Last updated 6th July 2026. bronymeets.co.uk is a project by
+          <a href="//beeps.website"><img alt="" src="https://beeps.website/assets/images/icons/favicon.svg"> beeps</a> and kept updated on a best effort
           basis. If anything on this site is missing or out of date,
           <a href="//beeps.website/contact/">contact beeps</a> to let it know.
           Meets <em>must</em> have a publicly accessible link; there&rsquo;s no

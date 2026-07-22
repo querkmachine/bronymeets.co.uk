@@ -92,6 +92,12 @@ h2 {
   font-stretch: 110%;
 }
 
+h3 {
+  margin-block: 0;
+  font-size: inherit;
+  font-weight: 700;
+}
+
 footer {
   margin-block-start: auto;
   padding-block: 1rem;
